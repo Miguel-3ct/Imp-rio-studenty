@@ -1,1 +1,251 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171329">
+<title>IMPÉRIO STUDY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f2f8;color:#242238}
+header{background:#171329;color:white;padding:19px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:20px;font-weight:900;color:#c9a8ff}
+.menu{background:#251d3e;padding:10px;display:flex;gap:7px;overflow-x:auto}
+.menu button{background:transparent;border:0;color:white;padding:12px;border-radius:8px;white-space:nowrap}
+.menu button.active{background:#7954d9}
+main{max-width:1000px;margin:auto;padding:20px}
+h1{font-size:24px}
+h2{font-size:17px;margin-top:28px}
+.muted{color:#888;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:white;padding:16px;border-radius:13px;border:1px solid #e8e4ef;margin-bottom:12px}
+.stat{font-size:26px;font-weight:bold;color:#7652c9;margin:8px 0}
+.module{cursor:pointer;min-height:105px}
+.module strong{display:block;margin:9px 0}
+.icon{font-size:25px}
+button.action{background:#7652c9;color:white;border:0;border-radius:8px;padding:12px 16px;cursor:pointer}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin:9px 0;font:inherit}
+.page{display:none}
+.page.active{display:block}
+.task{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;border-bottom:1px solid #eee;font-size:13px}
+.tag{background:#eee8ff;color:#6845b5;padding:5px 8px;border-radius:20px;font-size:11px}
+.notice{background:#eee9fa;padding:13px;border-radius:9px;color:#59438b;font-size:12px;margin-top:15px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">👑 IMPÉRIO STUDY</div>
+ <span>🎓 Estudante</span>
+</header>
+
+<nav class="menu" id="menu">
+ <button class="active" onclick="show('home',this)">🏠 Início</button>
+ <button onclick="show('tarefas',this)">📚 Tarefas</button>
+ <button onclick="show('redacao',this)">✍️ Redação</button>
+ <button onclick="show('provas',this)">📝 Provas</button>
+ <button onclick="show('materiais',this)">📖 Materiais</button>
+ <button onclick="show('agenda',this)">📅 Agenda</button>
+ <button onclick="show('ia',this)">🤖 IMPÉRIO AI</button>
+</nav>
+
+<main>
+
+<section class="page active" id="home">
+ <h1>Bem-vindo ao Império! 👑</h1>
+ <p class="muted">Sua central inteligente de aprendizagem.</p>
+
+ <div class="grid">
+  <div class="card"><span class="icon">📚</span><div class="stat" id="total">0</div><small>Atividades</small></div>
+  <div class="card"><span class="icon">✅</span><div class="stat" id="done">0</div><small>Concluídas</small></div>
+  <div class="card"><span class="icon">⏳</span><div class="stat" id="pending">0</div><small>Pendentes</small></div>
+  <div class="card"><span class="icon">🎯</span><div class="stat" id="percent">0%</div><small>Progresso</small></div>
+ </div>
+
+ <h2>Plataformas de aprendizagem</h2>
+ <div class="grid">
+  <div class="card module" onclick="show('tarefas')"><span class="icon">☑️</span><strong>Tarefa SP</strong><small class="muted">Atividades escolares</small></div>
+  <div class="card module" onclick="show('redacao')"><span class="icon">✍️</span><strong>Redação Paulista</strong><small class="muted">Produção textual</small></div>
+  <div class="card module" onclick="show('provas')"><span class="icon">📝</span><strong>Provas</strong><small class="muted">Preparação</small></div>
+  <div class="card module" onclick="show('materiais')"><span class="icon">📖</span><strong>Materiais digitais</strong><small class="muted">Biblioteca</small></div>
+  <div class="card module" onclick="show('agenda')"><span class="icon">📅</span><strong>Agenda</strong><small class="muted">Organização</small></div>
+  <div class="card module" onclick="show('ia')"><span class="icon">🤖</span><strong>IMPÉRIO AI</strong><small class="muted">Assistente de estudos</small></div>
+ </div>
+
+ <h2>Acesso oficial</h2>
+ <div class="card">
+  <strong>🏫 Sala do Futuro</strong>
+  <p class="muted">Acesse a plataforma oficial da educação.</p>
+  <button class="action" onclick="window.open('https://saladofuturo.educacao.sp.gov.br/','_blank')">Acessar portal</button>
+ </div>
+ <div class="notice">Modo demonstração: este painel ainda não está conectado às contas ou atividades da escola.</div>
+</section>
+
+<section class="page" id="tarefas">
+ <h1>📚 Tarefa SP</h1>
+ <p class="muted">Organize suas atividades de estudo.</p>
+ <div class="card">
+  <input id="taskInput" placeholder="Nome da atividade">
+  <button class="action" onclick="addTask()">Adicionar atividade</button>
+  <div id="taskList"></div>
+ </div>
+</section>
+
+<section class="page" id="redacao">
+ <h1>✍️ Redação Paulista</h1>
+ <div class="card">
+  <input id="title" placeholder="Título da redação">
+  <textarea id="essay" rows="12" placeholder="Escreva sua redação aqui..."></textarea>
+  <button class="action" onclick="saveEssay()">Salvar redação</button>
+  <p class="muted" id="essayStatus"></p>
+ </div>
+</section>
+
+<section class="page" id="provas">
+ <h1>📝 Provas</h1>
+ <div class="card">
+  <p class="muted">Prepare suas avaliações.</p>
+  <input id="exam" placeholder="Nome da prova ou matéria">
+  <button class="action" onclick="addExam()">Adicionar</button>
+  <div id="examList"></div>
+ </div>
+</section>
+
+<section class="page" id="materiais">
+ <h1>📖 Materiais digitais</h1>
+ <div class="card">
+  <p>Selecione um material do seu celular.</p>
+  <input type="file" id="file">
+  <p class="muted" id="fileStatus"></p>
+  <button class="action" onclick="selectFile()">Selecionar material</button>
+ </div>
+</section>
+
+<section class="page" id="agenda">
+ <h1>📅 Minha agenda</h1>
+ <div class="card">
+  <input id="event" placeholder="Nome do compromisso">
+  <input type="date" id="date">
+  <button class="action" onclick="addEvent()">Adicionar</button>
+  <div id="events"></div>
+ </div>
+</section>
+
+<section class="page" id="ia">
+ <h1>🤖 IMPÉRIO AI</h1>
+ <p class="muted">Seu futuro assistente inteligente.</p>
+ <div class="card">
+  <h3>O que vamos estudar hoje?</h3>
+  <textarea id="question" rows="5" placeholder="Digite uma questão ou dúvida..."></textarea>
+  <button class="action" onclick="askAI()">Preparar pergunta</button>
+  <div id="answer" class="notice" style="display:none"></div>
+ </div>
+ <div class="notice">O motor de inteligência artificial será conectado ao backend Java na próxima etapa.</div>
+</section>
+
+</main>
+
+<script>
+let tasks=JSON.parse(localStorage.getItem('imperio_tasks')||'[]');
+
+function show(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+}
+
+function saveTasks(){
+ localStorage.setItem('imperio_tasks',JSON.stringify(tasks));
+ update();
+}
+
+function update(){
+ document.getElementById('total').textContent=tasks.length;
+ let done=tasks.filter(t=>t.done).length;
+ document.getElementById('done').textContent=done;
+ document.getElementById('pending').textContent=tasks.length-done;
+ document.getElementById('percent').textContent=
+ tasks.length?Math.round(done/tasks.length*100)+'%':'0%';
+ render();
+}
+
+function render(){
+ let list=document.getElementById('taskList');
+ list.innerHTML='';
+ tasks.forEach((t,i)=>{
+  let row=document.createElement('div');
+  row.className='task';
+  let name=document.createElement('span');
+  name.textContent=(t.done?'✅ ':'📌 ')+t.name;
+  let button=document.createElement('button');
+  button.className='action';
+  button.textContent=t.done?'Desfazer':'Concluir';
+  button.onclick=()=>{
+   tasks[i].done=!tasks[i].done;
+   saveTasks();
+  };
+  row.append(name,button);
+  list.append(row);
+ });
+}
+
+function addTask(){
+ let input=document.getElementById('taskInput');
+ if(!input.value.trim())return alert('Digite uma atividade.');
+ tasks.push({name:input.value.trim(),done:false});
+ input.value='';
+ saveTasks();
+}
+
+function saveEssay(){
+ let title=document.getElementById('title').value;
+ let essay=document.getElementById('essay').value;
+ if(!title.trim()||!essay.trim())return alert('Preencha a redação.');
+ localStorage.setItem('imperio_essay',JSON.stringify({title,essay}));
+ document.getElementById('essayStatus').textContent='Rascunho salvo neste dispositivo!';
+}
+
+function addExam(){
+ let input=document.getElementById('exam');
+ if(!input.value.trim())return;
+ let row=document.createElement('div');
+ row.className='task';
+ row.textContent='📝 '+input.value;
+ document.getElementById('examList').append(row);
+ input.value='';
+}
+
+function addEvent(){
+ let event=document.getElementById('event');
+ let date=document.getElementById('date');
+ if(!event.value.trim()||!date.value)return alert('Preencha os campos.');
+ let row=document.createElement('div');
+ row.className='task';
+ row.textContent='📅 '+date.value+' — '+event.value;
+ document.getElementById('events').append(row);
+ event.value='';
+ date.value='';
+}
+
+function selectFile(){
+ let file=document.getElementById('file').files[0];
+ document.getElementById('fileStatus').textContent=
+ file?'Selecionado: '+file.name:'Escolha um arquivo.';
+}
+
+function askAI(){
+ let question=document.getElementById('question').value.trim();
+ if(!question)return alert('Digite sua pergunta.');
+ let answer=document.getElementById('answer');
+ answer.style.display='block';
+ answer.textContent='Pergunta preparada! O assistente IA será conectado ao servidor Java na próxima versão.';
+}
+
+update();
+</script>
+</body>
+</html>
+
